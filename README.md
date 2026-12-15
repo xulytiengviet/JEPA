@@ -83,7 +83,7 @@ uv run lensemble --help
 
 ## Research preprint
 
-Read the [English JEPA–CDCABI v0.4 preprint](https://xulytiengviet.github.io/JEPA/) with original SVG figures, paired evidence, CI outcomes and reproducibility instructions. The [original documentation](https://xulytiengviet.github.io/JEPA/documentation.html) remains available.
+Read the [English JEPA–CDCABI v0.4 preprint](https://xulytiengviet.github.io/JEPA/) with original SVG figures, paired evidence, CI outcomes and reproducibility instructions. The common navigation menu links all four interactive labs, source, evidence, CI and [documentation](https://xulytiengviet.github.io/JEPA/documentation.html). Root HTML and docs copies must remain identical; run `python scripts/check_site_navigation.py` before publishing.
 
 ## CDCABI v0.4 — QAT and deployment research
 

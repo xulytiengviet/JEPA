@@ -80,9 +80,14 @@ jobs:
         run: python -m mkdocs build --strict
       - name: Publish standalone research preprint at the site root
         run: |
+          python scripts/check_site_navigation.py
           test -s site/preprint/index.html
           cp site/index.html site/documentation.html
-          cp site/preprint/index.html site/index.html
+          cp index.html site/index.html
+          for lab in preprint collapse-lab intact-lab cdcabi-lab qat-lab; do
+            mkdir -p "site/$lab"
+            cp "$lab/index.html" "site/$lab/index.html"
+          done
           python scripts/check_preprint.py site/index.html
       - name: Upload MkDocs site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -119,7 +124,7 @@ jobs:
 
           for attempt in {1..12}; do
             if curl --fail --location --silent --show-error "$PAGE_URL" --output "$page"; then
-              if grep --fixed-strings --quiet "$expected" "$page"; then
+              if grep --fixed-strings --quiet "$expected" "$page" && grep --fixed-strings --quiet "jepa-nav" "$page"; then
                 break
               fi
             fi
@@ -128,6 +133,11 @@ jobs:
               exit 1
             fi
             sleep 5
+          done
+
+          for lab in collapse-lab intact-lab cdcabi-lab qat-lab; do
+            curl --fail --location --silent --show-error --retry 3 "${PAGE_URL%/}/$lab/" -o "$page.lab"
+            grep --fixed-strings --quiet "jepa-nav" "$page.lab"
           done
 
           for forbidden in "Codex Hackathon" "reward ledger" "Mollie"; do
