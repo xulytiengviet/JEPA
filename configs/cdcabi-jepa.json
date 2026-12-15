@@ -41,5 +41,14 @@
     "real CVNSS oracle",
     "federated gauge alignment",
     "GIS benchmark"
-  ]
+  ],
+  "extensions": {
+    "version": "0.4",
+    "qat": "exploratory STE",
+    "hybrid": "calibration-only mask selection",
+    "oracle": "pinned external file adapter",
+    "native": "C scalar kernel and build targets",
+    "license": "LicenseRef-JEPA-NC-1.0 only on original marked extensions; existing Apache-2.0 unchanged",
+    "fullFederation": "pending"
+  }
 }

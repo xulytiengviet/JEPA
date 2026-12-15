@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(jepa_cdc_t5 C)
+set(CMAKE_C_STANDARD 99)
+add_library(jepa_t5 STATIC t5.c)
+add_executable(jepa_t5_test t5.c)
+target_compile_definitions(jepa_t5_test PRIVATE JEPA_TEST_MAIN)
+enable_testing()
+add_test(NAME native_t5 COMMAND jepa_t5_test)

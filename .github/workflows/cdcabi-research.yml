@@ -1,0 +1,50 @@
+name: jepa-cdcabi-research
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/cdcabi_audit.cjs --check
+      - run: node research_nc/qat_audit.cjs > qat-evidence.json
+      - run: cmake -S research_nc/native -B build/native && cmake --build build/native && ctest --test-dir build/native --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qat-evidence
+          path: qat-evidence.json
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: sudo apt-get update && sudo apt-get install -y emscripten
+      - run: emcc research_nc/native/t5.c -DJEPA_TEST_MAIN -O2 -sENVIRONMENT=node -sEXIT_RUNTIME=1 -sSINGLE_FILE=1 -o /tmp/t5.cjs && node /tmp/t5.cjs
+  esp32s3:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.4.2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: . "$IDF_PATH/export.sh" && cd research_nc/native/esp32 && idf.py set-target esp32s3 && idf.py build
+  oracle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch pinned public oracle for compatibility test (not redistributed)
+        run: |
+          curl --fail --location --silent --show-error https://raw.githubusercontent.com/xulytiengviet/CVNSS4.0/622ef8808f172f91d38c30ea595000c26906188a/assets/cvnss-converter.js -o /tmp/oracle.js
+          if [ ! -s /tmp/oracle.js ]; then
+            echo "Pinned oracle download failed."
+            exit 1
+          fi
+          node research_nc/cvnss_oracle.cjs /tmp/oracle.js "Tôi yêu tiếng Việt."

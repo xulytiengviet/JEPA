@@ -56,6 +56,7 @@ nav:
   - Research and Reproduction:
       - INTACT Micro Lab: roadmap/INTACT_MICRO.md
       - CDCABI Integration: roadmap/CDCABI.md
+      - CDCABI QAT and Deployment: roadmap/CDCABI_QAT.md
       - Ablation Ladder: ablation-ladder.md
       - Full-Model Federation Spike: spikes/0001-federated-world-model-training/README.md
   - Evidence:

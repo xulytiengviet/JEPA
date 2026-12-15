@@ -81,6 +81,10 @@ uv run lensemble --help
 
 [CDCABI research profile](docs/roadmap/CDCABI.md) pins CDC-1.0 draft/reference 0.2.0 and adds an optional CDC-T5/INT8 projection backend for INTACT Micro, with paired evidence and an offline lab. Default float training and existing federation contracts are unchanged.
 
+## CDCABI v0.4 — QAT and deployment research
+
+[QAT and deployment extension](docs/roadmap/CDCABI_QAT.md) adds experimental QAT, calibration-only hybrid inference, an authorized CVNSS oracle adapter and C/WASM/ESP32-S3 kernel build targets. New original marked extensions are non-commercial; upstream and existing Apache-2.0 rights are preserved. Full federation and hardware validation remain pending.
+
 ## Optional browser demo
 
 The browser experience is an educational adapter-continuation demo, not the
