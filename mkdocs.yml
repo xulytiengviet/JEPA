@@ -3,10 +3,10 @@
 # corpus' GitHub-style cross-references resolve on the rendered site (the same anchors the docs link-check
 # gate validates). The link-check gate (scripts/check_docs_links.py) is the authoritative cross-reference
 # check over docs/ + SPEC.md.
-site_name: Lensemble
+site_name: JEPA / Lensemble
 site_description: Research stack for reproducible federated training and evaluation of action-conditioned JEPA world models.
-site_url: https://abdelstark.github.io/Lensemble/
-repo_url: https://github.com/AbdelStark/Lensemble
+site_url: https://xulytiengviet.github.io/JEPA/
+repo_url: https://github.com/xulytiengviet/JEPA
 docs_dir: docs
 theme:
   name: material

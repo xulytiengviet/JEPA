@@ -1,5 +1,7 @@
 # Lensemble
 
+**Research preprint:** [JEPA–CDCABI v0.4](https://xulytiengviet.github.io/JEPA/) — action-semantic integrity, QAT, native runtime and federation. Original documentation follows.
+
 Research stack for reproducible federated training and evaluation of action-conditioned JEPA world models.
 
 Lensemble implements the model, participant, coordinator, aggregation, privacy,
