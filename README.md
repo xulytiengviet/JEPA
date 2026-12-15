@@ -73,6 +73,10 @@ Inspect the CLI after the core smoke passes:
 uv run lensemble --help
 ```
 
+## INTACT research extension
+
+[INTACT Micro Lab](docs/roadmap/INTACT_MICRO.md) is an independent CPU-only synthetic intent-to-action experiment, with shared local/goal actor, gradient checks, Direct/Guarded diagnostics and generated evidence. It is not a paper-scale reproduction or federated result.
+
 ## Optional browser demo
 
 The browser experience is an educational adapter-continuation demo, not the

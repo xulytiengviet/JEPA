@@ -54,6 +54,7 @@ not_in_nav: |
 nav:
   - Home: index.md
   - Research and Reproduction:
+      - INTACT Micro Lab: roadmap/INTACT_MICRO.md
       - Ablation Ladder: ablation-ladder.md
       - Full-Model Federation Spike: spikes/0001-federated-world-model-training/README.md
   - Evidence:
