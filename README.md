@@ -77,6 +77,10 @@ uv run lensemble --help
 
 [INTACT Micro Lab](docs/roadmap/INTACT_MICRO.md) is an independent CPU-only synthetic intent-to-action experiment, with shared local/goal actor, gradient checks, Direct/Guarded diagnostics and generated evidence. It is not a paper-scale reproduction or federated result.
 
+## CDCABI integration
+
+[CDCABI research profile](docs/roadmap/CDCABI.md) pins CDC-1.0 draft/reference 0.2.0 and adds an optional CDC-T5/INT8 projection backend for INTACT Micro, with paired evidence and an offline lab. Default float training and existing federation contracts are unchanged.
+
 ## Optional browser demo
 
 The browser experience is an educational adapter-continuation demo, not the

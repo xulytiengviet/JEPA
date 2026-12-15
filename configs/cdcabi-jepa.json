@@ -1,0 +1,45 @@
+{
+  "schema": "jepa-cdcabi-integration/0.3",
+  "upstream": {
+    "repo": "https://github.com/xulytiengviet/CDCABI",
+    "commit": "12b66542d0d13976807a1a76df49cb4eab3a33a8",
+    "reference": "0.2.0",
+    "abiVersion": "0x00000100",
+    "oracle": {
+      "version": "5.0.0-audit-safe",
+      "sha256": "8137cdf0949444f5e7cec215befc9391d768701c9dafc5f93adcf3d0e58ba708",
+      "status": "not bundled or executed"
+    }
+  },
+  "profiles": {
+    "reference": {
+      "weights": "float",
+      "latent": "float"
+    },
+    "cdcT5": {
+      "weights": "CDC-T5 per row",
+      "activations": "symmetric int8 [-127,127]",
+      "accumulator": "exact int32 range",
+      "scale": "per row weight mean abs; per input max abs/127",
+      "latent": "float",
+      "bias": "float",
+      "training": "float then PTQ"
+    }
+  },
+  "contract": "No implicit equivalence to B27 RC3, TCB1, TCW1, GGUF or native C ABI; preserve exact Unicode separately; no geographic coordinate quantization",
+  "implemented": [
+    "B27",
+    "CRT108",
+    "canonical T5",
+    "packed dot i8",
+    "INTACT inference projection adapter",
+    "paired audit"
+  ],
+  "pending": [
+    "native C/WASM/MCU backend",
+    "QAT",
+    "real CVNSS oracle",
+    "federated gauge alignment",
+    "GIS benchmark"
+  ]
+}
