@@ -49,6 +49,6 @@
     "oracle": "pinned external file adapter",
     "native": "C scalar kernel and build targets",
     "license": "LicenseRef-JEPA-NC-1.0 only on original marked extensions; existing Apache-2.0 unchanged",
-    "fullFederation": "pending"
+    "fullFederation": "opt-in called nn.Linear QAT wrapper and two-client smoke; CI pending; no production protocol or INTACT actor federation"
   }
 }

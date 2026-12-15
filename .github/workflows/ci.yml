@@ -72,6 +72,10 @@ jobs:
             --build-constraint "$RUNNER_TEMP/lensemble-constraints.txt" \
             --find-links https://download.pytorch.org/whl/cpu/torch/
 
+      - name: Experimental CDCABI QAT federation smoke
+        if: matrix.python-version == '3.11'
+        run: python -m pytest research_nc/test_federated_qat.py -q
+
       # --- Gate 1: lint (07 §8.1) — zero findings ---
       - name: Lint — ruff check
         run: ruff check .
